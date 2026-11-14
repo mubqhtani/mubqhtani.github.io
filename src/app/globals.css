@@ -230,8 +230,9 @@
    and table-of-contents leaders. */
 .plate {
   position: relative;
-  background: linear-gradient(180deg, rgb(255 240 200 / 0.035), transparent 60%), var(--color-surface);
-  border: 1px solid rgb(212 173 90 / 0.35);
+  /* Translucent so the painting's colours run through the cards too. */
+  background: linear-gradient(180deg, rgb(255 236 190 / 0.05), rgb(255 236 190 / 0.015));
+  border: 1px solid rgb(212 173 90 / 0.28);
 }
 .plate-hover {
   transition: border-color 0.25s ease, transform 0.25s ease;
@@ -260,29 +261,39 @@
   border-bottom: 2px dotted rgb(212 173 90 / 0.35);
 }
 
-/* ─── Gilt frame ────────────────────────────────────────────────────────────
-   A slim gold moulding: a thin band of gold leaf (a metallic gradient), a dark
-   bevel line, then the picture. Light on purpose: no carving, no image. */
-.gilt {
-  --fw: clamp(5px, 0.9vw, 9px);
-  position: relative;
-  padding: var(--fw);
-  background: linear-gradient(135deg, #7d5f24 0%, #e9cd84 22%, #a8842f 45%, #f4dc98 62%, #8c6a28 82%, #d9b867 100%);
-  box-shadow:
-    0 0 0 1px rgb(0 0 0 / 0.5),
-    0 14px 28px -14px rgb(0 0 0 / 0.75);
+/* ─── Pictures melt into the page ───────────────────────────────────────────
+   No frames: every picture's edges dissolve into the background (a mask that
+   fades all four sides), and photos are toned toward the page's umber and
+   gold so nothing looks pasted on. Hovering a photo brings back its colour. */
+.feather {
+  --f: 20%;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent),
+    linear-gradient(to bottom, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent),
+    linear-gradient(to bottom, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent);
+  mask-composite: intersect;
 }
-.gilt-inner {
-  position: relative;
-  overflow: hidden;
-  background: #120f0a;
-  /* Thin dark bevel where the gold meets the picture. */
-  box-shadow: 0 0 0 1px rgb(60 42 12 / 0.9);
+/* Documents (certificates) keep their edges readable. */
+.feather-doc {
+  --f: 5%;
 }
-/* Gallery thumbnails: a hairline of gold. */
-.gilt-sm {
-  --fw: 3px;
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.5);
+/* The hero painting: an oval vignette, like a painted portrait fading out. */
+.feather-oval {
+  -webkit-mask-image: radial-gradient(closest-side at 50% 48%, #000 58%, transparent 100%);
+  mask-image: radial-gradient(closest-side at 50% 48%, #000 58%, transparent 100%);
+}
+.tone {
+  filter: sepia(0.6) saturate(0.62) brightness(0.8) contrast(1.08);
+  transition:
+    filter 0.6s ease,
+    transform 0.5s ease-out;
+}
+.group:hover .tone,
+.group:focus-visible .tone {
+  filter: none;
 }
 
 /* Long-form lists, code and tables. */

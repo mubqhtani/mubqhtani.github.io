@@ -1,4 +1,4 @@
-import { Fleuron } from "@/components/ui/GildedFrame";
+import { Fleuron } from "@/components/ui/Ornaments";
 import { profile } from "@/data/profile";
 
 /** Closes the page with a gold ornament and a Roman-type colophon. */

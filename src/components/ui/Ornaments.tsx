@@ -5,28 +5,6 @@ const GOLD = "#d4ad5a";
 const GOLD_DARK = "#6a4814";
 
 /**
- * A slim gilt moulding around a picture (`.gilt` in globals.css).
- * `small` is a hairline version for gallery thumbnails.
- */
-export function GildedFrame({
-  children,
-  className,
-  innerClassName,
-  small,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  innerClassName?: string;
-  small?: boolean;
-}) {
-  return (
-    <div className={cn("gilt", small && "gilt-sm", className)}>
-      <div className={cn("gilt-inner", innerClassName)}>{children}</div>
-    </div>
-  );
-}
-
-/**
  * A gold fleuron: a central diamond between two scrolled rules, as in the
  * ornaments of Victorian printing. Used between sections and in the footer.
  */

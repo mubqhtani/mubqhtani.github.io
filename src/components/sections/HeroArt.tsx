@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { GildedFrame } from "@/components/ui/GildedFrame";
 import type { ResolvedImage } from "@/lib/assets";
 import { profile } from "@/data/profile";
 import { cn } from "@/lib/utils";
@@ -9,24 +8,22 @@ type Props = { image: ResolvedImage };
 // The artist is credited on hover rather than with a visible label.
 const credit = profile.character.credit ? `Art: ${profile.character.credit.name}` : undefined;
 
-/** The painting beside the name, in a slim gilt frame. */
+/** The painting beside the name, unframed, its edges fading into the page. */
 export function HeroArt({ image, className }: Props & { className?: string }) {
   return (
     // Position and size come from the caller (it differs between phone and laptop).
     <figure className={cn("m-0", className)}>
-      <GildedFrame>
-        <div className="relative aspect-[3/4]">
-          <Image
-            src={image.src}
-            alt={image.alt}
-            title={credit}
-            fill
-            preload
-            sizes="(min-width: 768px) 400px, 40vw"
-            className="object-cover"
-          />
-        </div>
-      </GildedFrame>
+      <div className="relative aspect-[3/4]">
+        <Image
+          src={image.src}
+          alt={image.alt}
+          title={credit}
+          fill
+          preload
+          sizes="(min-width: 768px) 440px, 45vw"
+          className="feather-oval object-cover"
+        />
+      </div>
     </figure>
   );
 }
@@ -38,7 +35,7 @@ export function HeroArt({ image, className }: Props & { className?: string }) {
 export function PageWash({ image }: Props) {
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-      <Image src={image.src} alt="" fill sizes="100vw" className="scale-125 object-cover opacity-55 blur-[90px] saturate-[1.4]" />
+      <Image src={image.src} alt="" fill sizes="100vw" className="scale-125 object-cover opacity-65 blur-[90px] saturate-[1.4]" />
       {/* Keep text readable: darker toward the edges and bottom. */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_25%,transparent,rgb(19_20_15/0.75)_75%)]" />
     </div>

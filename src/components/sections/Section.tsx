@@ -1,4 +1,4 @@
-import { Fleuron } from "@/components/ui/GildedFrame";
+import { Fleuron } from "@/components/ui/Ornaments";
 import { nav } from "@/lib/site";
 
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];

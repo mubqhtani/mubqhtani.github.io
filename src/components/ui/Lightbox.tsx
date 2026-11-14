@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { GildedFrame } from "@/components/ui/GildedFrame";
 import { cn } from "@/lib/utils";
 
 export type LightboxImage = { src: string; alt: string };
@@ -80,7 +79,7 @@ function Dialog({
     <dialog
       ref={dialogRef}
       aria-label={current?.alt}
-      className="lightbox m-0 h-dvh max-h-none w-screen max-w-none bg-[#0b1120]/95 p-0 text-white backdrop:bg-[#0b1120]/80"
+      className="lightbox m-0 h-dvh max-h-none w-screen max-w-none bg-[#0e0d09]/95 p-0 text-fg backdrop:bg-[#0e0d09]/80"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -88,14 +87,14 @@ function Dialog({
       {current && index !== null && (
         <div className="flex h-full flex-col" onClick={(e) => e.target === e.currentTarget && onClose()}>
           <div className="flex items-center justify-between px-4 py-3 sm:px-6">
-            <p className="font-mono text-xs text-slate-400" aria-live="polite">
+            <p className="label text-[11px]" aria-live="polite">
               {images.length > 1 &&
                 labels.imageOf.replace("{n}", String(index + 1)).replace("{total}", String(images.length))}
             </p>
             <button
               type="button"
               onClick={onClose}
-              className="grid size-10 place-items-center text-slate-400 transition-colors hover:text-white"
+              className="grid size-10 place-items-center text-muted transition-colors hover:text-accent"
               aria-label={labels.close}
               autoFocus
             >
@@ -119,7 +118,7 @@ function Dialog({
                 type="button"
                 onClick={() => onStep(-1)}
                 aria-label={labels.previous}
-                className="grid size-11 place-items-center text-slate-400 transition-colors hover:text-white"
+                className="grid size-11 place-items-center text-muted transition-colors hover:text-accent"
               >
                 <ChevronLeft className="size-5" strokeWidth={1.5} aria-hidden />
               </button>
@@ -127,7 +126,7 @@ function Dialog({
                 type="button"
                 onClick={() => onStep(1)}
                 aria-label={labels.next}
-                className="grid size-11 place-items-center text-slate-400 transition-colors hover:text-white"
+                className="grid size-11 place-items-center text-muted transition-colors hover:text-accent"
               >
                 <ChevronRight className="size-5" strokeWidth={1.5} aria-hidden />
               </button>
@@ -153,17 +152,19 @@ type PhotoProps = {
   className?: string;
 };
 
-/** An in-page photo, hung in a gilded frame, that opens at full size when clicked. */
+/**
+ * An in-page photo with no frame: its edges fade into the page and its colours
+ * are toned to the site (full colour on hover). Opens at full size when clicked.
+ */
 export function Photo({ image, labels = defaultLabels, aspect, sizes, position, fit = "cover", priority, className }: PhotoProps) {
   const { ref, index, open, close, step } = useLightbox(1);
   return (
     <>
-      <GildedFrame className={className}>
       <button
         type="button"
         onClick={() => open(0)}
         aria-label={`${labels.open}: ${image.alt}`}
-        className={cn("group relative block w-full cursor-zoom-in overflow-hidden bg-line", aspect)}
+        className={cn("group relative block w-full cursor-zoom-in", aspect, className)}
       >
         <Image
           src={image.src}
@@ -173,12 +174,11 @@ export function Photo({ image, labels = defaultLabels, aspect, sizes, position, 
           preload={priority}
           style={position ? { objectPosition: position } : undefined}
           className={cn(
-            fit === "cover" && "transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transform-none",
-            fit === "cover" ? "object-cover" : "object-contain",
+            "feather tone",
+            fit === "cover" ? "object-cover group-hover:scale-[1.015] motion-reduce:transform-none" : "feather-doc object-contain",
           )}
         />
       </button>
-      </GildedFrame>
       <Dialog dialogRef={ref} index={index} onClose={close} onStep={step} images={[image]} labels={labels} />
     </>
   );
@@ -202,16 +202,14 @@ export function Gallery({
       <ul className="flex flex-wrap gap-2">
         {images.map((img, i) => (
           <li key={img.src}>
-            <GildedFrame small>
-              <button
-                type="button"
-                onClick={() => open(i)}
-                aria-label={`${labels.open}: ${img.alt}`}
-                className="relative block size-16 cursor-zoom-in overflow-hidden bg-line sm:size-20"
-              >
-                <Image src={img.src} alt="" fill sizes="80px" className="object-cover" />
-              </button>
-            </GildedFrame>
+            <button
+              type="button"
+              onClick={() => open(i)}
+              aria-label={`${labels.open}: ${img.alt}`}
+              className="group relative block size-16 cursor-zoom-in sm:size-20"
+            >
+              <Image src={img.src} alt="" fill sizes="80px" className="feather tone object-cover [--f:22%]" />
+            </button>
           </li>
         ))}
       </ul>
