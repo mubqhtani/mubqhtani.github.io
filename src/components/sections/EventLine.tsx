@@ -106,7 +106,7 @@ export function EventLine({ id, title, meta, steps, children }: EventLineProps) 
     <article
       id={id}
       aria-labelledby={`${id}-title`}
-      className="scroll-mt-24 lg:grid lg:grid-cols-[15rem_1fr] lg:items-start lg:gap-x-10"
+      className="scroll-mt-24 lg:grid lg:grid-cols-[17rem_1fr] lg:items-start lg:gap-x-10"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 lg:block">
         <h3 id={`${id}-title`} className="font-display text-[1.6rem] leading-tight tracking-[-0.01em] md:text-[1.9rem]">
