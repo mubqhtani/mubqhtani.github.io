@@ -98,15 +98,92 @@ export function EventLine({ id, title, meta, steps, children }: EventLineProps) 
   return (
     <article id={id} aria-labelledby={`${id}-title`} className="scroll-mt-24">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-        <h3 id={`${id}-title`} className="font-display text-[1.75rem] leading-tight tracking-[-0.01em] md:text-[2rem]">
+        <h3 id={`${id}-title`} className="font-display text-[1.5rem] leading-tight tracking-[-0.01em] sm:text-[1.75rem] md:text-[2rem]">
           {title}
         </h3>
         <p className="tabular italic text-[15px] text-muted">{meta}</p>
       </div>
-      <div className="mt-6">
+
+      {/* Laptop: the full line, one row. */}
+      <div className="mt-6 hidden md:block">
         <StepLine steps={steps} />
+      </div>
+
+      {/* Phone: a short track and where things stand; every stage one tap away. */}
+      <div className="mt-4 md:hidden">
+        <MiniTrack steps={steps} />
+        <Headline steps={steps} />
+        <details className="group mt-3">
+          <summary className="label inline-flex cursor-pointer list-none items-center gap-1.5 text-[11px] text-accent [&::-webkit-details-marker]:hidden">
+            <span className="group-open:hidden">All stages</span>
+            <span className="hidden group-open:inline">Hide stages</span>
+            <span aria-hidden className="transition-transform group-open:rotate-180">
+              ▾
+            </span>
+          </summary>
+          <div className="mt-5">
+            <StepLine steps={steps} />
+          </div>
+        </details>
       </div>
       {children}
     </article>
+  );
+}
+
+/** One dot per stage on a single short line, no labels. */
+function MiniTrack({ steps }: { steps: TimelineStep[] }) {
+  return (
+    <ol aria-hidden className="flex items-center">
+      {steps.map((step, i) => {
+        const next = steps[i + 1];
+        const key = step.status === "current" || step.status === "won";
+        const moved = step.postponed;
+        return (
+          <li key={step.id} className={cn("flex items-center", next && "flex-1")}>
+            <span
+              className={cn(
+                "block size-3 shrink-0 rounded-full",
+                step.status === "done" && "bg-fg",
+                key && "bg-accent ring-4 ring-accent-soft",
+                step.status === "upcoming" && !moved && "ring-2 ring-inset ring-muted/40",
+                moved && "border-2 border-dashed border-warn",
+              )}
+            />
+            {next && (
+              <span
+                className={cn(
+                  "mx-1 block flex-1",
+                  next.postponed ? "border-t-2 border-dashed border-warn/45" : cn("h-0.5", next.status === "upcoming" ? "bg-line" : "bg-fg"),
+                )}
+              />
+            )}
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+/** The one stage worth reading: the win or current stage, else the next one ahead. */
+function Headline({ steps }: { steps: TimelineStep[] }) {
+  const step =
+    steps.find((s) => s.status === "won" || s.status === "current") ??
+    steps.find((s) => s.status === "upcoming") ??
+    steps[steps.length - 1];
+  if (!step) return null;
+  const ahead = step.status === "upcoming";
+  const moved = step.postponed;
+  const when = moved
+    ? moved.start
+      ? `Moved to ${formatDayRange(moved.start, moved.end, true)}`
+      : "Postponed"
+    : formatDayRange(step.start, step.end, true);
+  return (
+    <p className="mt-3 text-[15px] leading-snug">
+      {ahead && <span className="text-muted">Next: </span>}
+      <span className={cn("font-semibold", !ahead && "text-accent")}>{step.title}</span>
+      <span className={cn("tabular italic", moved ? "text-warn" : "text-muted")}> · {when}</span>
+    </p>
   );
 }

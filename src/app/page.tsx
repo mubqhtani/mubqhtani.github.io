@@ -50,11 +50,12 @@ export default function Page() {
 
       <main id="main">
         <Hero />
-        <Achievements />
+        {/* Same order as `nav` in src/lib/site.ts. */}
         <About />
-        <Learning />
-        <Skills />
+        <Achievements />
         <Projects />
+        <Skills />
+        <Learning />
         <Articles />
         <Contact />
       </main>

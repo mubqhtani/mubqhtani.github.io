@@ -9,13 +9,16 @@ export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:300
 
 const hasArticles = readdirSync(join(process.cwd(), "src/content/articles")).some((f) => f.endsWith(".md"));
 
+// Page order, read top to bottom: who he is, what he's won, what he's built,
+// what he knows, how he's learning it, what he's written, how to reach him.
+// Section numbers (I., II., ...) follow this list, and page.tsx must match it.
 export const nav = [
-  { id: "achievements", label: "Achievements" },
   { id: "about", label: "About" },
-  { id: "learning", label: "Learning" },
-  { id: "skills", label: "Skills" },
+  { id: "achievements", label: "Achievements" },
   // These sections only exist once they have real content.
   ...(projects.length > 0 ? [{ id: "projects", label: "Projects" }] : []),
+  { id: "skills", label: "Skills" },
+  { id: "learning", label: "Learning" },
   ...(hasArticles || notes.length > 0 ? [{ id: "articles", label: "Articles" }] : []),
   ...(profile.socials.some((s) => s.href) ? [{ id: "contact", label: "Contact" }] : []),
 ];
