@@ -39,7 +39,6 @@ function Entry({ a, wide }: { a: Achievement; wide?: boolean }) {
           aspect={wide ? "aspect-[16/9]" : "aspect-[4/5]"}
           sizes={wide ? "(min-width: 1080px) 1016px, 100vw" : "(min-width: 1080px) 500px, (min-width: 640px) 50vw, 100vw"}
           position={a.image?.position}
-          className="rounded-2xl"
         />
       )}
       <div className="mt-5 flex items-start gap-4">
@@ -48,7 +47,7 @@ function Entry({ a, wide }: { a: Achievement; wide?: boolean }) {
           <h3 id={`${a.id}-title`} className="font-display text-[1.75rem] leading-tight tracking-[-0.01em] md:text-[2rem]">
             {a.name}
           </h3>
-          {meta && <p className="tabular mt-2 font-mono text-[13px] text-muted">{meta}</p>}
+          {meta && <p className="tabular mt-1.5 italic text-[15px] text-muted">{meta}</p>}
           {a.note && <p className="measure mt-3 text-[15px] leading-relaxed text-muted">{a.note}</p>}
           {a.project?.summary && <p className="measure mt-3 text-[15px] text-muted">{a.project.summary}</p>}
           {a.project?.href && (

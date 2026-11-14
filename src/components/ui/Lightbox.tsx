@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { GildedFrame } from "@/components/ui/GildedFrame";
 import { cn } from "@/lib/utils";
 
 export type LightboxImage = { src: string; alt: string };
@@ -152,16 +153,17 @@ type PhotoProps = {
   className?: string;
 };
 
-/** An in-page photo that opens at full size when clicked. */
+/** An in-page photo, hung in a gilded frame, that opens at full size when clicked. */
 export function Photo({ image, labels = defaultLabels, aspect, sizes, position, fit = "cover", priority, className }: PhotoProps) {
   const { ref, index, open, close, step } = useLightbox(1);
   return (
     <>
+      <GildedFrame className={className}>
       <button
         type="button"
         onClick={() => open(0)}
         aria-label={`${labels.open}: ${image.alt}`}
-        className={cn("group relative block w-full cursor-zoom-in overflow-hidden bg-line", aspect, className)}
+        className={cn("group relative block w-full cursor-zoom-in overflow-hidden bg-line", aspect)}
       >
         <Image
           src={image.src}
@@ -176,6 +178,7 @@ export function Photo({ image, labels = defaultLabels, aspect, sizes, position, 
           )}
         />
       </button>
+      </GildedFrame>
       <Dialog dialogRef={ref} index={index} onClose={close} onStep={step} images={[image]} labels={labels} />
     </>
   );
@@ -199,14 +202,16 @@ export function Gallery({
       <ul className="flex flex-wrap gap-2">
         {images.map((img, i) => (
           <li key={img.src}>
-            <button
-              type="button"
-              onClick={() => open(i)}
-              aria-label={`${labels.open}: ${img.alt}`}
-              className="relative block size-16 cursor-zoom-in overflow-hidden rounded-lg bg-line sm:size-20"
-            >
-              <Image src={img.src} alt="" fill sizes="80px" className="object-cover" />
-            </button>
+            <GildedFrame small>
+              <button
+                type="button"
+                onClick={() => open(i)}
+                aria-label={`${labels.open}: ${img.alt}`}
+                className="relative block size-16 cursor-zoom-in overflow-hidden bg-line sm:size-20"
+              >
+                <Image src={img.src} alt="" fill sizes="80px" className="object-cover" />
+              </button>
+            </GildedFrame>
           </li>
         ))}
       </ul>

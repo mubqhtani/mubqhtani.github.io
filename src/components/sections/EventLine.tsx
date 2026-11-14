@@ -101,7 +101,7 @@ export function EventLine({ id, title, meta, steps, children }: EventLineProps) 
         <h3 id={`${id}-title`} className="font-display text-[1.75rem] leading-tight tracking-[-0.01em] md:text-[2rem]">
           {title}
         </h3>
-        <p className="tabular font-mono text-[13px] text-muted">{meta}</p>
+        <p className="tabular italic text-[15px] text-muted">{meta}</p>
       </div>
       <div className="mt-6">
         <StepLine steps={steps} />

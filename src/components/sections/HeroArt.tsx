@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { GildedFrame } from "@/components/ui/GildedFrame";
 import type { ResolvedImage } from "@/lib/assets";
 import { profile } from "@/data/profile";
 import { cn } from "@/lib/utils";
@@ -8,29 +9,24 @@ type Props = { image: ResolvedImage };
 // The artist is credited on hover rather than with a visible label.
 const credit = profile.character.credit ? `Art: ${profile.character.credit.name}` : undefined;
 
-/**
- * The painting beside the name, with no frame. The page behind it is already
- * tinted with the painting's colours (PageWash + the palette in globals.css),
- * so the painting only has to dissolve into it:
- *  - `mix-blend-mode: lighten` lets the painting's own dark background give
- *    way to the page wash, so no rectangle shows;
- *  - a wide, soft radial mask removes the lighter corners and edges.
- */
+/** The painting beside the name, hung in a gilded Victorian frame. */
 export function HeroArt({ image, className }: Props & { className?: string }) {
   return (
     // Position and size come from the caller (it differs between phone and laptop).
     <figure className={cn("m-0", className)}>
-      <div className="relative aspect-[3/4] mix-blend-lighten [mask-image:radial-gradient(ellipse_50%_50%_at_50%_46%,#000_42%,transparent_100%)]">
-        <Image
-          src={image.src}
-          alt={image.alt}
-          title={credit}
-          fill
-          preload
-          sizes="(min-width: 768px) 432px, 60vw"
-          className="object-cover"
-        />
-      </div>
+      <GildedFrame>
+        <div className="relative aspect-[3/4]">
+          <Image
+            src={image.src}
+            alt={image.alt}
+            title={credit}
+            fill
+            preload
+            sizes="(min-width: 768px) 400px, 40vw"
+            className="object-cover"
+          />
+        </div>
+      </GildedFrame>
     </figure>
   );
 }

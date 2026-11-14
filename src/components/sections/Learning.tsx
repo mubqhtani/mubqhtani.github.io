@@ -45,7 +45,7 @@ export function Learning() {
               />
               <div className={cn("min-w-0", hasMedia && "lg:grid lg:grid-cols-[1fr_24rem] lg:gap-10")}>
                 <div className="min-w-0">
-                  <p className="tabular font-mono text-[13px] text-muted">
+                  <p className="tabular italic text-[15px] text-muted">
                     <Dates entry={entry} />
                     {ongoing && <span className="badge ms-3 h-6 min-w-0 text-xs">Now</span>}
                   </p>
@@ -83,7 +83,6 @@ function EntryPhotos({ photos }: { photos: MediaSlot[] }) {
             aspect={photos.length > 1 ? "aspect-[4/5]" : "aspect-[8/5]"}
             sizes={photos.length > 1 ? "(min-width: 1024px) 186px, 50vw" : "(min-width: 1024px) 384px, 100vw"}
             position={slot.position}
-            className="rounded-xl"
           />
         );
       })}
@@ -124,7 +123,7 @@ function CertificateImage({ cert }: { cert: Certification }) {
       aspect="aspect-[1179/815]"
       sizes="(min-width: 1024px) 384px, 100vw"
       fit="contain"
-      className="mt-4 max-w-md rounded-xl ring-1 ring-line lg:mt-1 lg:max-w-none"
+      className="mt-4 max-w-md lg:mt-1 lg:max-w-none"
     />
   );
 }

@@ -28,7 +28,7 @@ export function Hero() {
       >
         <div className="min-w-0 pt-4 [grid-area:name] md:self-end md:pt-10">
           <p className="label">Based in {profile.location.split(",")[0]}</p>
-          <h1 className="mt-4 font-display text-[clamp(2.2rem,0.75rem+6.2vw,3.5rem)] leading-[0.95] tracking-[-0.035em] md:mt-6 md:text-[clamp(4rem,1.6rem+6vw,7rem)] md:leading-[0.92]">
+          <h1 className="mt-4 font-display text-[clamp(2rem,0.6rem+6vw,3.25rem)] font-semibold leading-[0.98] tracking-[-0.02em] md:mt-6 md:text-[clamp(3.5rem,1.4rem+5.4vw,6.25rem)] md:leading-[0.95]">
             {first}
             <br />
             <span className="whitespace-nowrap italic text-fg/90">{rest.join(" ")}</span>
@@ -37,8 +37,8 @@ export function Hero() {
         </div>
 
         <div className="pb-4 [grid-area:rest] md:self-start md:pb-10">
-          <p className="mt-6 text-lg leading-snug text-fg md:mt-8 md:text-xl">{profile.role}</p>
-          <p className="measure mt-3 max-w-[46ch] text-[15px] leading-relaxed text-muted">{profile.intro}</p>
+          <p className="mt-6 font-display text-xl font-bold leading-snug text-fg md:mt-8 md:text-2xl">{profile.role}</p>
+          <p className="measure mt-3 max-w-[46ch] text-[17px] leading-relaxed text-muted">{profile.intro}</p>
         </div>
 
         {character && <HeroArt image={character} className="w-full [grid-area:art] md:ms-auto md:max-w-[27rem]" />}
