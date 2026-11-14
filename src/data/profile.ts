@@ -9,9 +9,9 @@ import type { MediaSlot, SocialLink } from "./types";
  */
 const socials: SocialLink[] = [
   { id: "email", label: "Email", href: "mailto:qhtaniwork@gmail.com", handle: "qhtaniwork@gmail.com" },
-  { id: "github", label: "GitHub", href: "https://github.com/mubqhtani", handle: "@mubqhtani" },
   { id: "x", label: "X", href: "https://x.com/qhtcs", handle: "@qhtcs" },
   { id: "instagram", label: "Instagram", href: "https://www.instagram.com/0x1f9/", handle: "@0x1f9" },
+  { id: "github", label: "GitHub" },
   { id: "linkedin", label: "LinkedIn" },
 ];
 

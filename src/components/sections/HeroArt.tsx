@@ -21,7 +21,7 @@ export function HeroArt({ image, className }: Props & { className?: string }) {
           fill
           preload
           sizes="(min-width: 768px) 440px, 45vw"
-          className="feather-oval object-cover"
+          className="feather object-cover"
         />
       </div>
     </figure>

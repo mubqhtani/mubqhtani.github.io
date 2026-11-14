@@ -261,12 +261,11 @@
   border-bottom: 2px dotted rgb(212 173 90 / 0.35);
 }
 
-/* ─── Pictures melt into the page ───────────────────────────────────────────
-   No frames: every picture's edges dissolve into the background (a mask that
-   fades all four sides), and photos are toned toward the page's umber and
-   gold so nothing looks pasted on. Hovering a photo brings back its colour. */
+/* ─── The hero painting melts into the page ─────────────────────────────────
+   No frame: its four edges fade into the background (which is washed with the
+   same painting), so the whole canvas stays visible but has no hard border. */
 .feather {
-  --f: 20%;
+  --f: 9%;
   -webkit-mask-image:
     linear-gradient(to right, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent),
     linear-gradient(to bottom, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent);
@@ -275,25 +274,6 @@
     linear-gradient(to right, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent),
     linear-gradient(to bottom, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent);
   mask-composite: intersect;
-}
-/* Documents (certificates) keep their edges readable. */
-.feather-doc {
-  --f: 5%;
-}
-/* The hero painting: an oval vignette, like a painted portrait fading out. */
-.feather-oval {
-  -webkit-mask-image: radial-gradient(closest-side at 50% 48%, #000 58%, transparent 100%);
-  mask-image: radial-gradient(closest-side at 50% 48%, #000 58%, transparent 100%);
-}
-.tone {
-  filter: sepia(0.6) saturate(0.62) brightness(0.8) contrast(1.08);
-  transition:
-    filter 0.6s ease,
-    transform 0.5s ease-out;
-}
-.group:hover .tone,
-.group:focus-visible .tone {
-  filter: none;
 }
 
 /* Long-form lists, code and tables. */

@@ -152,10 +152,7 @@ type PhotoProps = {
   className?: string;
 };
 
-/**
- * An in-page photo with no frame: its edges fade into the page and its colours
- * are toned to the site (full colour on hover). Opens at full size when clicked.
- */
+/** An in-page photo, in its original colours, that opens at full size when clicked. */
 export function Photo({ image, labels = defaultLabels, aspect, sizes, position, fit = "cover", priority, className }: PhotoProps) {
   const { ref, index, open, close, step } = useLightbox(1);
   return (
@@ -164,7 +161,11 @@ export function Photo({ image, labels = defaultLabels, aspect, sizes, position, 
         type="button"
         onClick={() => open(0)}
         aria-label={`${labels.open}: ${image.alt}`}
-        className={cn("group relative block w-full cursor-zoom-in", aspect, className)}
+        className={cn(
+          "group relative block w-full cursor-zoom-in overflow-hidden rounded-sm shadow-[0_20px_40px_-24px_rgb(0_0_0/0.9)]",
+          aspect,
+          className,
+        )}
       >
         <Image
           src={image.src}
@@ -174,8 +175,9 @@ export function Photo({ image, labels = defaultLabels, aspect, sizes, position, 
           preload={priority}
           style={position ? { objectPosition: position } : undefined}
           className={cn(
-            "feather tone",
-            fit === "cover" ? "object-cover group-hover:scale-[1.015] motion-reduce:transform-none" : "feather-doc object-contain",
+            fit === "cover"
+              ? "object-cover transition-transform duration-500 ease-out group-hover:scale-[1.015] motion-reduce:transform-none"
+              : "object-contain",
           )}
         />
       </button>
@@ -206,9 +208,9 @@ export function Gallery({
               type="button"
               onClick={() => open(i)}
               aria-label={`${labels.open}: ${img.alt}`}
-              className="group relative block size-16 cursor-zoom-in sm:size-20"
+              className="group relative block size-16 cursor-zoom-in overflow-hidden rounded-sm sm:size-20"
             >
-              <Image src={img.src} alt="" fill sizes="80px" className="feather tone object-cover [--f:22%]" />
+              <Image src={img.src} alt="" fill sizes="80px" className="object-cover" />
             </button>
           </li>
         ))}

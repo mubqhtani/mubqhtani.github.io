@@ -14,8 +14,6 @@ import { cn } from "@/lib/utils";
 export function Hero() {
   const character = resolveMedia(profile.character);
   const [first, ...rest] = profile.shortName.split(" ");
-  const github = profile.socials.find((s) => s.id === "github")?.href;
-
   return (
     // No rule under the navbar: the navbar draws its own hairline once you scroll,
     // so the hero opens straight onto the name.
@@ -40,23 +38,18 @@ export function Hero() {
         <div className="pb-4 [grid-area:rest] md:self-start md:pb-10">
           <p className="mt-6 font-display text-xl font-bold leading-snug text-fg md:mt-8 md:text-2xl">{profile.role}</p>
           <p className="measure mt-3 max-w-[46ch] text-[17px] leading-relaxed text-muted">{profile.intro}</p>
-          {/* For a recruiter skimming: the two next steps, without leaving the page. */}
-          <p className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 text-[16px]">
+          {/* For a recruiter skimming: one clear next step. */}
+          <p className="mt-7 text-[16px]">
             <a
               href="#contact"
               className="border-b border-accent pb-0.5 font-semibold tracking-[0.04em] text-accent transition-colors hover:border-fg hover:text-fg"
             >
               Get in touch
             </a>
-            {github && (
-              <a href={github} target="_blank" rel="noopener noreferrer" className="link italic">
-                GitHub ↗
-              </a>
-            )}
           </p>
         </div>
 
-        {character && <HeroArt image={character} className="w-full [grid-area:art] md:ms-auto md:max-w-[27rem]" />}
+        {character && <HeroArt image={character} className="w-full [grid-area:art] md:ms-auto md:max-w-[29rem]" />}
       </div>
     </header>
   );
