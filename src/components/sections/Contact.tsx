@@ -47,17 +47,14 @@ export function Contact() {
                 href={s.href}
                 target={isEmail ? undefined : "_blank"}
                 rel={isEmail ? undefined : "noopener noreferrer"}
-                className={cn(
-                  "group flex items-center gap-3.5 rounded-xl bg-surface p-4 ring-1 ring-line transition-shadow hover:ring-accent/50",
-                  isEmail && "pr-13",
-                )}
+                className={cn("plate plate-hover group flex items-center gap-4 px-5 py-4", isEmail && "pr-14")}
               >
-                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-accent-soft text-accent">
-                  {Icon && <Icon className="size-5" />}
+                <span className="grid size-11 shrink-0 place-items-center rounded-full text-accent ring-1 ring-accent/50 [box-shadow:inset_0_0_0_4px_var(--color-surface),inset_0_0_0_5px_rgb(212_173_90/0.3)]">
+                  {Icon && <Icon className="size-[18px]" />}
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-sm text-muted">{s.label}</span>
-                  <span className="block break-words font-medium text-fg transition-colors group-hover:text-accent">
+                  <span className="label block text-[11px]">{s.label}</span>
+                  <span className="block break-words text-[17px] font-medium text-fg transition-colors group-hover:text-accent">
                     {s.handle ?? s.href?.replace(/^(mailto:|https?:\/\/)/, "")}
                   </span>
                 </span>

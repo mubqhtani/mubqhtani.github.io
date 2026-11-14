@@ -48,10 +48,10 @@ export function Articles() {
 
   return (
     <Section id="articles" title="Articles">
-      <ul className="border-t border-line">
+      {/* Set like a book's table of contents: title, dotted leader, then where it goes. */}
+      <ul>
         {entries.map((e) => {
-          // Title only: the link itself says where it goes.
-          const className = "group flex items-baseline justify-between gap-6 py-5";
+          const className = "group flex items-baseline gap-4 py-4";
           const body = (
             <>
               <span
@@ -59,11 +59,12 @@ export function Articles() {
                 dir={e.lang === "ar" ? "rtl" : "ltr"}
                 className={cn(
                   "min-w-0 leading-snug transition-colors group-hover:text-accent",
-                  e.lang === "ar" ? "font-arabic text-xl font-semibold" : "font-display text-[1.6rem]",
+                  e.lang === "ar" ? "font-arabic text-xl font-semibold" : "font-display text-[1.5rem]",
                 )}
               >
                 {e.title}
               </span>
+              <span aria-hidden className="leader" />
               <span className="label tabular flex shrink-0 items-center gap-1.5">
                 {e.hint}
                 {e.external ? (
@@ -75,7 +76,7 @@ export function Articles() {
             </>
           );
           return (
-            <li key={e.key} className="border-b border-line">
+            <li key={e.key}>
               {e.external ? (
                 <a href={e.href} target="_blank" rel="noopener noreferrer" className={className}>
                   {body}

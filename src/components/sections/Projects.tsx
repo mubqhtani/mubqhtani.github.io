@@ -6,7 +6,7 @@ import { formatDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { Section } from "./Section";
 
-const panel = "rounded-xl bg-surface p-5 ring-1 ring-line md:p-6";
+const panel = "plate p-5 md:p-6";
 
 /** Only rendered once src/data/projects.ts has entries. */
 export function Projects() {
@@ -61,7 +61,7 @@ function ProjectRow({ project: p }: { project: Project }) {
       {p.results && <Results results={p.results} />}
       {logo && (
         <div className={cn(panel, "grid place-items-center")}>
-          <span className="relative block aspect-square w-44 overflow-hidden rounded-full lg:w-52">
+          <span className="relative block aspect-square w-44 overflow-hidden rounded-full ring-2 ring-accent/60 ring-offset-4 ring-offset-surface lg:w-52">
             <Image src={logo.src} alt={logo.alt} fill sizes="208px" className="object-cover" />
           </span>
         </div>

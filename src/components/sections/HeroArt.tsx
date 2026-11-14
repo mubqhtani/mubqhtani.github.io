@@ -9,7 +9,7 @@ type Props = { image: ResolvedImage };
 // The artist is credited on hover rather than with a visible label.
 const credit = profile.character.credit ? `Art: ${profile.character.credit.name}` : undefined;
 
-/** The painting beside the name, hung in a gilded Victorian frame. */
+/** The painting beside the name, in a slim gilt frame. */
 export function HeroArt({ image, className }: Props & { className?: string }) {
   return (
     // Position and size come from the caller (it differs between phone and laptop).
