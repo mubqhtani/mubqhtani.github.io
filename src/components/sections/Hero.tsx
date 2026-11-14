@@ -49,7 +49,7 @@ export function Hero() {
           </p>
         </div>
 
-        {character && <HeroArt image={character} className="w-full [grid-area:art] md:ms-auto md:max-w-[29rem]" />}
+        {character && <HeroArt image={character} className="w-full [grid-area:art] md:ms-auto md:max-w-[27rem]" />}
       </div>
     </header>
   );

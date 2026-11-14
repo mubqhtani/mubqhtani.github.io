@@ -261,21 +261,6 @@
   border-bottom: 2px dotted rgb(212 173 90 / 0.35);
 }
 
-/* ─── The hero painting melts into the page ─────────────────────────────────
-   No frame: its four edges fade into the background (which is washed with the
-   same painting), so the whole canvas stays visible but has no hard border. */
-.feather {
-  --f: 9%;
-  -webkit-mask-image:
-    linear-gradient(to right, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent),
-    linear-gradient(to bottom, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent),
-    linear-gradient(to bottom, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent);
-  mask-composite: intersect;
-}
-
 /* Long-form lists, code and tables. */
 .article-body ul {
   padding-inline-start: 1.25em;
