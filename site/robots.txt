@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mubqhtani.github.io/sitemap.xml
